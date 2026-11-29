@@ -13,7 +13,10 @@ CD.pageInits = CD.pageInits || [];
 
 CD.initPage = function initPage() {
   'use strict';
-  if (!document.body.classList.contains('pg')) return;
+  /* the ring and headline lines also run on the homepage's closing band;
+     everything after them (curtain, header, page inits) is inner pages only */
+  var isInner = document.body.classList.contains('pg');
+  if (!isInner && !document.querySelector('[data-ring100], [data-lines]')) return;
 
   var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var curtain = document.getElementById('pgCurtain');
@@ -65,6 +68,8 @@ CD.initPage = function initPage() {
     if (block.closest('.pg-hero')) return;
     ScrollTrigger.create({ trigger: block, start: 'top 86%', once: true, onEnter: function () { linesIn(block); } });
   });
+
+  if (!isInner) return;
 
   /* ---------- arrival: curtain lifts, the hero composes ---------- */
   var hero = document.querySelector('.pg-hero');

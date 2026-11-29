@@ -6,7 +6,7 @@
    over (`is-live`), the same hand-off as the other chapters.
    ============================================================ */
 .lpt{ position:relative; background:var(--ink); color:var(--bone); }
-.js .lpt:not(.is-reduced){ height:560svh; margin-top:-100svh; z-index:2; background:transparent; }
+.js .lpt:not(.is-reduced){ height:640svh; margin-top:-100svh; z-index:2; background:transparent; }
 .lpt__stage{ position:relative; height:100svh; width:100%; overflow:hidden; background:var(--ink); color:var(--bone); isolation:isolate; }
 .js .lpt:not(.is-reduced) .lpt__stage{ visibility:hidden; }
 .js .lpt.is-live .lpt__stage{ visibility:visible; }
@@ -60,7 +60,7 @@
 
 /* ---------------------------------------------- copy */
 .lpt__copy{
-  position:absolute; left:8vw; top:50%; z-index:4; width:min(40vw,600px); translate:0 -50%;
+  position:absolute; left:8vw; top:50%; z-index:4; width:min(36vw,600px); translate:0 -50%;   /* clears the GSI chart at 1024px */
   opacity:0; visibility:hidden; will-change:transform,opacity;
 }
 .lpt__eyebrow{
@@ -99,8 +99,8 @@
   --label:9.5em;
   position:absolute; left:68%; top:50%; z-index:3; width:min(46vw,660px);
   padding:clamp(26px,3vw,46px) clamp(24px,3vw,48px) clamp(22px,2.6vw,38px);
-  border:1px solid rgba(241,214,210,.22); border-radius:20px;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015) 60%),rgba(21,18,19,.6);
+  border:1px solid rgba(241,214,210,.3); border-radius:20px;
+  background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.025) 60%),rgba(21,18,19,.82);
   box-shadow:0 50px 120px -40px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.08);
   -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
   opacity:0; visibility:hidden; transform-origin:50% 70%; will-change:transform,opacity;
@@ -109,25 +109,25 @@
 .lpt__chart-k em{ font-style:italic; text-transform:none; color:var(--brand-blush); }
 .lpt__rows{ display:grid; gap:clamp(18px,3svh,28px); }
 .lpt__row{ display:grid; grid-template-columns:var(--label) 1fr; align-items:center; }
-.lpt__metric{ font-size:12.5px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--fg-dim); }
+.lpt__metric{ font-size:13px; font-weight:500; letter-spacing:.22em; text-transform:uppercase; color:var(--bone); }
 .lpt__track{
-  position:relative; height:8px; border-radius:99px;
+  position:relative; height:10px; border-radius:99px;
   background:
-    linear-gradient(90deg,transparent calc(25% - .5px),rgba(244,241,234,.22) 0 calc(25% + .5px),transparent 0 calc(50% - .5px),rgba(244,241,234,.22) 0 calc(50% + .5px),transparent 0 calc(75% - .5px),rgba(244,241,234,.22) 0 calc(75% + .5px),transparent 0),
-    rgba(244,241,234,.07);
+    linear-gradient(90deg,transparent calc(25% - .5px),rgba(244,241,234,.45) 0 calc(25% + .5px),transparent 0 calc(50% - .5px),rgba(244,241,234,.45) 0 calc(50% + .5px),transparent 0 calc(75% - .5px),rgba(244,241,234,.45) 0 calc(75% + .5px),transparent 0),
+    rgba(244,241,234,.13);
 }
 .lpt__fill{
   position:absolute; left:0; top:0; bottom:0; width:calc(var(--cen,0) * 100%); border-radius:inherit;
-  background:linear-gradient(90deg,rgba(var(--brand-blush-rgb),.12),rgba(var(--brand-blush-rgb),.85));
+  background:linear-gradient(90deg,rgba(var(--brand-blush-rgb),.08),rgba(var(--brand-blush-rgb),.55));
 }
-.lpt__mk{ display:block; width:15px; height:15px; rotate:45deg; border-radius:2px; }
+.lpt__mk{ display:block; width:17px; height:17px; rotate:45deg; border-radius:2px; }
 .lpt__track .lpt__mk{ position:absolute; top:50%; translate:-50% -50%; }
-.lpt__mk--avg{ border:1.5px solid rgba(244,241,234,.9); background:var(--ink); }
+.lpt__mk--avg{ border:2px solid var(--bone); background:var(--ink); }
 .lpt__track .lpt__mk--avg{ left:calc(var(--avg,0) * 100%); }
 .lpt__mk--cen{ background:var(--brand-blush-light); box-shadow:0 0 0 1px rgba(255,255,255,.4); }
 .lpt__track .lpt__mk--cen{ left:calc(var(--cen,0) * 100%); box-shadow:0 0 0 1px rgba(255,255,255,.4), 0 0 calc(var(--on,0) * 22px) calc(var(--on,0) * 4px) rgba(var(--brand-blush-rgb),.75); }
-.lpt__scale{ display:grid; grid-template-columns:repeat(4,1fr); margin:4px 0 0 var(--label); text-align:center; font-size:12px; letter-spacing:.08em; color:var(--fg-faint); }
-.lpt__legend{ display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:clamp(22px,3.4svh,34px); padding-top:clamp(16px,2.4svh,22px); border-top:1px solid var(--rule); font-size:12.5px; letter-spacing:.12em; color:var(--fg-dim); }
+.lpt__scale{ display:grid; grid-template-columns:repeat(4,1fr); margin:8px 0 0 var(--label); text-align:center; font-size:13px; letter-spacing:.08em; color:var(--fg-dim); }
+.lpt__legend{ display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:clamp(22px,3.4svh,34px); padding-top:clamp(16px,2.4svh,22px); border-top:1px solid var(--rule); font-size:13px; letter-spacing:.12em; color:var(--bone); }
 .lpt__legend span{ display:inline-flex; align-items:center; gap:12px; }
 .lpt__legend .lpt__mk{ width:11px; height:11px; }
 
@@ -152,7 +152,7 @@
 /* ---------------------------------------------- phones and tablets:
    copy at the top, the stone / chart / report below it */
 @media (max-width:900px){
-  .js .lpt:not(.is-reduced){ height:520svh; }
+  .js .lpt:not(.is-reduced){ height:600svh; }
   .lpt__stone{ --size:min(64vw,36svh); left:50%; top:68%; }
   .lpt__copy{ left:7vw; right:7vw; width:auto; top:max(12svh,88px); translate:none; }
   .lpt__eyebrow{ margin-bottom:2svh; letter-spacing:.3em; }
@@ -194,9 +194,10 @@
 .lpt.is-reduced .lpt__docs, .no-js .lpt__docs{ width:min(100%,760px); aspect-ratio:auto; display:grid; gap:24px; }
 .lpt.is-reduced .lpt__doc, .no-js .lpt__doc{ height:auto; filter:none; }
 .lpt.is-reduced .lpt__img, .no-js .lpt__img{ filter:none; }
-.no-js .lpt__track .lpt__mk--avg{ left:37.5%; }
-.no-js .lpt__track .lpt__mk--cen{ left:96.5%; }
-.no-js .lpt__fill{ width:96.5%; }
+/* no script: the row's own grades (--avg-at / --cen-at in the HTML) */
+.no-js .lpt__track .lpt__mk--avg{ left:calc(var(--avg-at) * 100%); }
+.no-js .lpt__track .lpt__mk--cen{ left:calc(var(--cen-at) * 100%); }
+.no-js .lpt__fill{ width:calc(var(--cen-at) * 100%); }
 .lpt.is-reduced .lpt__sweep, .no-js .lpt__sweep,
 .lpt.is-reduced .lpt__rays, .no-js .lpt__rays,
 .lpt.is-reduced .lpt__flare, .no-js .lpt__flare,

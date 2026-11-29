@@ -62,7 +62,7 @@ CD.pageInits.push(function initContactForm() {
     check('name', d.name.length < 2 ? 'Please tell us your name.' : '');
     check('email', !EMAIL_RE.test(d.email) ? 'Please enter a valid email address.' : '');
     check('phone', d.phone && !/^[\d\s()+.-]{7,}$/.test(d.phone) ? 'Please check the phone number.' : '');
-    check('message', d.message.length < 10 ? 'A few words about your enquiry, please.' : '');
+    check('message', d.message.length < 10 ? 'A few words about your inquiry, please.' : '');
     return ok;
   }
 
@@ -80,7 +80,7 @@ CD.pageInits.push(function initContactForm() {
       if (first) first.focus();
       return;
     }
-    var subject = 'Centurion enquiry: ' + (d.topic || 'general') + ' — ' + d.name;
+    var subject = 'Centurion inquiry: ' + (d.topic || 'general') + ' — ' + d.name;
 
     if (CD.CONTACT.endpoint) {
       submit.disabled = true;
@@ -93,21 +93,21 @@ CD.pageInits.push(function initContactForm() {
       }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         form.reset();
-        say('Thank you. Your enquiry is with us and we will reply shortly.', 'ok');
+        say('Thank you. Your inquiry is with us and we will reply shortly.', 'ok');
       }).catch(function () {
-        say('Sorry, your enquiry could not be sent just now. Please try again in a moment.', 'err');
+        say('Sorry, your inquiry could not be sent just now. Please try again in a moment.', 'err');
       }).then(function () { submit.disabled = false; });
       return;
     }
 
     if (CD.CONTACT.email) {
       var body = ['Name: ' + d.name, d.company && 'Company: ' + d.company, 'Email: ' + d.email, d.phone && 'Phone: ' + d.phone,
-        'Enquiry: ' + (d.topic || 'general'), '', d.message].filter(function (x) { return x !== '' && x; }).join('\n');
+        'Inquiry: ' + (d.topic || 'general'), '', d.message].filter(function (x) { return x !== '' && x; }).join('\n');
       location.href = 'mailto:' + CD.CONTACT.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      say('Your mail app should open with the enquiry ready to send.', 'ok');
+      say('Your mail app should open with the inquiry ready to send.', 'ok');
       return;
     }
 
-    say('Online enquiries are being connected. In the meantime, our store locator lists every Centurion retailer.', 'err');
+    say('Online inquiries are being connected. In the meantime, our store locator lists every Centurion retailer.', 'err');
   });
 });

@@ -17,16 +17,17 @@ CD.light = {
   ticks: 100,
   /* [inA, inB, outA, outB] windows on the section's progress */
   sweep: [0.00, 0.04, 0.06, 0.12],
-  copies: [[0.05, 0.12, 0.24, 0.29], [0.30, 0.35, 0.47, 0.52], [0.54, 0.59, 0.72, 0.77], [0.79, 0.84, 0.95, 0.99]],
+  copies: [[0.05, 0.12, 0.24, 0.29], [0.30, 0.35, 0.45, 0.50], [0.51, 0.56, 0.76, 0.81], [0.82, 0.86, 0.95, 0.99]],
   stone: { inA: 0.03, inB: 0.15, flareA: 0.30, flareB: 0.44, outA: 0.49, outB: 0.57 },
   litA: 0.04, litB: 0.30,
   count: [0.31, 0.43],
-  chart: [0.52, 0.60, 0.74, 0.79],
-  rows: [0.58, 0.71],                  // the three rows draw one after another
-  avgAt: 0.375, cenAt: 0.965,          // Good, Excellent (scale midpoints)
-  docs: [[0.78, 0.87], [0.81, 0.90]],  // folder, then the grading page
+  chart: [0.49, 0.55, 0.78, 0.82],     // held on screen well past the rows landing
+  rows: [0.54, 0.64],                  // the three rows draw one after another
+  /* each row's grades come from the HTML (--avg-at / --cen-at, read off the
+     sample GSI report), so the markers sit slightly apart as they do there */
+  docs: [[0.81, 0.89], [0.84, 0.92]],  // folder, then the grading page
   docsOut: [0.95, 0.99],
-  beats: [0.29, 0.52, 0.77],           // rail: where each step hands over
+  beats: [0.29, 0.50, 0.81],           // rail: where each step hands over
   rail: [0.04, 0.95]
 };
 
@@ -47,6 +48,8 @@ CD.initLight = function initLight() {
     steps: all('[data-lpt-step]'), rail: q('[data-lpt-rail]')
   };
   el.lines = el.copies.map(function (c) { return Array.prototype.slice.call(c.querySelectorAll('.lpt__ln > span')); });
+  var grade = function (r, name, fallback) { var v = parseFloat(r.style.getPropertyValue(name)); return isNaN(v) ? fallback : v; };
+  var targets = el.rows.map(function (r) { return { avg: grade(r, '--avg-at', 0.375), cen: grade(r, '--cen-at', 0.965) }; });
 
   /* the ring: 100 marks, every tenth longer */
   var ns = 'http://www.w3.org/2000/svg', ticks = [], group = q('[data-lpt-ticks]');
@@ -62,7 +65,7 @@ CD.initLight = function initLight() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.classList.add('is-reduced');
     ticks.forEach(function (t) { t.classList.add('is-lit'); });
-    el.rows.forEach(function (r) { r.style.setProperty('--avg', cfg.avgAt); r.style.setProperty('--cen', cfg.cenAt); });
+    el.rows.forEach(function (r, k) { r.style.setProperty('--avg', targets[k].avg); r.style.setProperty('--cen', targets[k].cen); });
     return;
   }
 
@@ -118,8 +121,9 @@ CD.initLight = function initLight() {
     el.rows.forEach(function (r, k) {
       var a = cfg.rows[0] + k * span * 0.7, t = easeOut(range(p, a, a + span * 1.6));
       /* both markers set off together; the average stops at Good, the Centurion runs on */
-      r.style.setProperty('--avg', (Math.min(t * cfg.cenAt, cfg.avgAt)).toFixed(4));
-      r.style.setProperty('--cen', (t * cfg.cenAt).toFixed(4));
+      var g = targets[k];
+      r.style.setProperty('--avg', (Math.min(t * g.cen, g.avg)).toFixed(4));
+      r.style.setProperty('--cen', (t * g.cen).toFixed(4));
       r.style.setProperty('--on', smooth(range(t, 0.9, 1)).toFixed(3));
     });
   }

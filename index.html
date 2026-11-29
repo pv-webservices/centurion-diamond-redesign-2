@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Centurion Diamond — 100 Facets of Brilliance</title>
   <meta name="description"
-    content="The Centurion Diamond is cut with 100 facets — nearly twice a traditional stone — engineered to capture and return more light. More facets, more brilliance.">
+    content="The Centurion Diamond is cut with 100 facets — nearly twice a traditional diamond — engineered to capture and return more light. More facets, more brilliance.">
   <meta name="theme-color" content="#151213">
 
   <meta property="og:type" content="website">
@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="assets/css/sections.css">
   <link rel="stylesheet" href="assets/css/hero.css">
   <link rel="stylesheet" href="assets/css/light.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
 
   <!-- the opening frame of the hero: on the critical path, so it preloads -->
   <link rel="preload" as="image" href="assets/img/hero/origin-1280.webp" fetchpriority="high"
@@ -82,13 +83,11 @@
       <a href="#cut">The Cut</a>
       <a href="#anatomy">Shapes</a>
       <a href="#exclusive">Experience</a>
-      <a href="retail.html">Retail</a>
       <a href="store-locator.html">Store Locator</a>
-      <a href="contact.html">Contact</a>
     </nav>
 
     <div class="hdr__end">
-      <a class="hdr__cta" href="contact.html"><span>Inquire Now</span></a>
+      <a class="hdr__cta" href="retail.html"><span>Become a Retailer</span></a>
       <button class="hdr__burger" id="navToggle" aria-expanded="false" aria-controls="navSheet">
         <span class="sr-only">Open menu</span><i></i><i></i>
       </button>
@@ -101,9 +100,8 @@
       <a href="#cut"><em>02</em><span>The Cut</span></a>
       <a href="#anatomy"><em>03</em><span>Shapes</span></a>
       <a href="#exclusive"><em>04</em><span>Experience</span></a>
-      <a href="retail.html"><em>05</em><span>Retail</span></a>
-      <a href="store-locator.html"><em>06</em><span>Store Locator</span></a>
-      <a href="contact.html"><em>07</em><span>Contact</span></a>
+      <a href="store-locator.html"><em>05</em><span>Store Locator</span></a>
+      <a href="retail.html"><em>06</em><span>Become a Retailer</span></a>
     </nav>
     <p class="sheet__foot">More facets, more brilliance.</p>
   </div>
@@ -232,11 +230,11 @@
             be at least 20% brighter than a traditional diamond.</p>
           <div class="hx__actions" data-hx-actions>
             <a class="hx-btn hx-btn--solid" href="#cut"><span>Discover the cut</span></a>
-            <a class="hx-btn" href="contact.html"><span>Inquire now</span></a>
+            <a class="hx-btn" href="retail.html"><span>Become a Retailer</span></a>
           </div>
           <ul class="hx__facts" role="list" data-hx-facts>
             <li><b>100</b><span>Facets</span></li>
-            <li><b>F+</b><span>Colour</span></li>
+            <li><b>F+</b><span>Color</span></li>
             <li><b>VS+</b><span>Clarity</span></li>
             <li><b>GSI</b><span>Certified</span></li>
           </ul>
@@ -469,15 +467,15 @@
           aria-label="Light Analysis by GSI: the Centurion Diamond grades Excellent for brilliance, fire and scintillation; an average diamond grades Good.">
           <p class="lpt__chart-k"><span>Light Analysis</span> <em>by GSI</em></p>
           <div class="lpt__rows">
-              <div class="lpt__row" data-lpt-row>
+              <div class="lpt__row" data-lpt-row style="--avg-at:.31; --cen-at:.95">
                 <span class="lpt__metric">Brilliance</span>
                 <span class="lpt__track"><i class="lpt__fill"></i><b class="lpt__mk lpt__mk--avg"></b><b class="lpt__mk lpt__mk--cen"></b></span>
               </div>
-              <div class="lpt__row" data-lpt-row>
+              <div class="lpt__row" data-lpt-row style="--avg-at:.32; --cen-at:.962">
                 <span class="lpt__metric">Fire</span>
                 <span class="lpt__track"><i class="lpt__fill"></i><b class="lpt__mk lpt__mk--avg"></b><b class="lpt__mk lpt__mk--cen"></b></span>
               </div>
-              <div class="lpt__row" data-lpt-row>
+              <div class="lpt__row" data-lpt-row style="--avg-at:.295; --cen-at:.948">
                 <span class="lpt__metric">Scintillation</span>
                 <span class="lpt__track"><i class="lpt__fill"></i><b class="lpt__mk lpt__mk--avg"></b><b class="lpt__mk lpt__mk--cen"></b></span>
               </div>
@@ -647,7 +645,7 @@
       <div class="exc__stage">
         <h2 class="sr-only" id="excTitle">The Centurion experience</h2>
         <article class="exp__frame exp__mineral" data-exp-frame>
-          <h3>Every centre stone<br>is a <em>100 facet</em><br>Centurion Diamond.</h3>
+          <h3>Every center stone<br>is a <em>100 facet</em><br>Centurion Diamond.</h3>
         </article>
         <article class="exp__frame exp__standard" data-exp-frame>
           <p class="label">Exclusivity</p>
@@ -708,17 +706,33 @@
       </div>
     </section>
 
+    <!-- ============================================ CLOSE — see it in person
+     The same closing band as the inner pages (pages.css .pg-cta); its ring
+     and headline lines are animated by assets/js/page.js. -->
+    <section class="pg-sec pg-sec--ink pg-close" aria-labelledby="closeTitle">
+      <div class="wrap pg-cta">
+        <div class="pg-cta__ring"><svg class="ring100" data-ring100 aria-hidden="true" focusable="false"></svg></div>
+        <h2 class="pg-h2" id="closeTitle" data-lines>
+          <span class="pg-ln"><span>See the 100 facets</span></span>
+          <span class="pg-ln"><span><em>in person.</em></span></span>
+        </h2>
+        <div class="pg-cta__actions" data-anim="up">
+          <a class="btn btn--fill" href="store-locator.html"><span class="dot"></span> Find a retailer near you</a>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ============================================ FOOTER -->
   <footer class="foot">
     <div class="wrap">
       <div class="foot__row">
-        <small>&copy; <span id="yr">2026</span> Centurion Diamond — 100 Facets, Engineered to Shine</small>
+        <small>&copy; <span id="yr">2026</span> Centurion Diamond — 100 Facets / Engineered to Shine</small>
         <nav class="foot__links" aria-label="Footer">
           <a href="#cut">The Cut</a>
           <a href="#anatomy">Shapes</a>
-          <a href="retail.html">Retail</a>
+          <a href="retail.html">Become a Retailer</a>
           <a href="store-locator.html">Store Locator</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -757,6 +771,7 @@
   <script defer src="assets/js/exclusive/timeline.js"></script>
   <script defer src="assets/js/exclusive/visual.js"></script>
   <script defer src="assets/js/exclusive/index.js"></script>
+  <script defer src="assets/js/page.js"></script>
   <script defer src="assets/js/main.js"></script>
 </body>
 
