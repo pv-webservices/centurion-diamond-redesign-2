@@ -40,8 +40,8 @@ CD.heroTimeline = {
     { inA: 0.085, inB: 0.14, outA: 0.215, outB: 0.255 },
     { inA: 0.32,  inB: 0.37, outA: 0.45,  outB: 0.49 },
     { inA: 0.575, inB: 0.625, outA: 0.705, outB: 0.745,
-      /* the facet meter climbs from a traditional 58 to 100 */
-      count: { a: 0.585, b: 0.67, from: 58, to: 100 } }
+      /* the facet meter climbs from a traditional 57 to 100 */
+      count: { a: 0.585, b: 0.67, from: 57, to: 100 } }
   ],
 
   final: { inA: 0.84, inB: 0.9, ctaA: 0.88, ctaB: 0.95 },

@@ -213,7 +213,7 @@
               <span class="hx-ln"><span>Brilliance,</span></span>
               <span class="hx-ln"><span><em>multiplied.</em></span></span>
             </h2>
-            <p class="hx__meter"><b data-hx-count>100</b><span>Facets<br>vs. 58 in a traditional cut</span></p>
+            <p class="hx__meter"><b data-hx-count>100</b><span>Facets<br>vs. 57 in a traditional cut</span></p>
             <p class="hx__body">Nearly twice the facets of a traditionally cut diamond &mdash; engineered to capture and
               return more light, more fire and more sparkle.</p>
           </article>
@@ -258,7 +258,7 @@
      preform, the finished 100-facet Round. A ring of 100 ticks lights up with
      the progress. Timing: assets/js/journey/index.js. The stage images are an
      illustrative study (see the caption). -->
-    <section class="jny" id="journey" aria-labelledby="journeyTitle">
+    <section class="jny" id="journey" aria-labelledby="journeyTitle" data-nav-land=".1">
       <div class="jny__stage">
         <div class="jny__glow" data-jny-glow aria-hidden="true"></div>
         <div class="jny__orbit" aria-hidden="true">
@@ -329,7 +329,7 @@
      57-facet stone, the Centurion 100-facet cut wiping over it while the count
      runs 57 to 100, the two side by side, and one closing line.
      Diagrams are the client deck's own. Timing: assets/js/sparkle/. -->
-    <section class="spk" id="cut" aria-labelledby="spkTitle">
+    <section class="spk" id="cut" aria-labelledby="spkTitle" data-nav-land=".19">
       <div class="spk__stage">
         <div class="spk__sweep" data-spk-sweep aria-hidden="true"></div>
 
@@ -510,7 +510,7 @@
     <!-- ============================================ 04 · ANATOMY OF BRILLIANCE
      The four benefits with the feature stone turning through six cuts, then
      the family finale, which also opens the Centurion Experience. -->
-    <section class="plr" id="anatomy" aria-labelledby="plrTitle">
+    <section class="plr" id="anatomy" aria-labelledby="plrTitle" data-nav-land=".14">
       <div class="plr__stage">
 
         <div class="plr__sweep" data-plr-sweep aria-hidden="true"></div>
@@ -641,7 +641,7 @@
      Then campaign frames and the retailer's case for stocking. Copy lives
      here so the chapter reads with scripting off; timing is in
      assets/js/exclusive/scenes.js. -->
-    <section class="exc exp" id="exclusive" aria-labelledby="excTitle">
+    <section class="exc exp" id="exclusive" aria-labelledby="excTitle" data-nav-land=".1">
       <div class="exc__stage">
         <h2 class="sr-only" id="excTitle">The Centurion experience</h2>
         <article class="exp__frame exp__mineral" data-exp-frame>
@@ -650,8 +650,24 @@
         <article class="exp__frame exp__standard" data-exp-frame>
           <p class="label">Exclusivity</p>
           <h3>A different kind<br><em>of standard.</em></h3>
+        </article>
+        <!-- the close: every Centurion shape across the top, then the invitation.
+             It plays inside this pin (client, Dec 2026) instead of a band below. -->
+        <article class="exp__frame exp__close" data-exp-frame aria-labelledby="closeTitle">
+          <ul class="exp__shapes" role="list" aria-label="Centurion diamond shapes">
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/round-480.webp" alt="" loading="lazy" decoding="async"><span>Round</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/oval-480.webp" alt="" loading="lazy" decoding="async"><span>Oval</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/radiant-480.webp" alt="" loading="lazy" decoding="async"><span>Radiant</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/elongated-cushion-480.webp" alt="" loading="lazy" decoding="async"><span>Elongated Cushion</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/marquise-480.webp" alt="" loading="lazy" decoding="async"><span>Marquise</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/emerald-480.webp" alt="" loading="lazy" decoding="async"><span>Emerald</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/pear-480.webp" alt="" loading="lazy" decoding="async"><span>Pear</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/heart-480.webp" alt="" loading="lazy" decoding="async"><span>Heart</span></li>
+            <li class="exp__shape" data-exp-item><img src="assets/img/diamond-shapes/princess-480.webp" alt="" loading="lazy" decoding="async"><span>Princess</span></li>
+          </ul>
+          <h3 id="closeTitle">See the 100 facets<br><em>in person.</em></h3>
           <div class="exp__ctas">
-            <a class="btn exp__cta exp__cta--fill" href="store-locator.html"><span class="dot"></span> Find a retailer</a>
+            <a class="btn exp__cta exp__cta--fill" href="store-locator.html"><span class="dot"></span> Find a retailer near you</a>
           </div>
         </article>
       </div>
@@ -703,22 +719,6 @@
           </div>
         </article>
 
-      </div>
-    </section>
-
-    <!-- ============================================ CLOSE — see it in person
-     The same closing band as the inner pages (pages.css .pg-cta); its ring
-     and headline lines are animated by assets/js/page.js. -->
-    <section class="pg-sec pg-sec--ink pg-close" aria-labelledby="closeTitle">
-      <div class="wrap pg-cta">
-        <div class="pg-cta__ring"><svg class="ring100" data-ring100 aria-hidden="true" focusable="false"></svg></div>
-        <h2 class="pg-h2" id="closeTitle" data-lines>
-          <span class="pg-ln"><span>See the 100 facets</span></span>
-          <span class="pg-ln"><span><em>in person.</em></span></span>
-        </h2>
-        <div class="pg-cta__actions" data-anim="up">
-          <a class="btn btn--fill" href="store-locator.html"><span class="dot"></span> Find a retailer near you</a>
-        </div>
       </div>
     </section>
 

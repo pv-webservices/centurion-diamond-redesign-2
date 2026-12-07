@@ -36,9 +36,34 @@
         var t = document.querySelector(id);
         if (!t) return;
         e.preventDefault();
-        lenis.scrollTo(t, { offset: 0, duration: 1.4 });
+        /* next tick: a link in the mobile sheet first closes it, and closing
+           restarts Lenis, which would cancel a scroll queued before it */
+        setTimeout(function () {
+          var to = navTarget(t);
+          lenis.scrollTo(to, { offset: typeof to === 'number' ? 0 : -headerClearance(), duration: 1.4, force: true });
+        }, 0);
       });
     });
+  }
+
+  /* ---------------------------------------------- where a chapter link lands
+     A pinned chapter opens on ink (its light arrives with the scroll), and
+     some overlap the chapter before them by a viewport, so the element's own
+     top is a black frame. `data-nav-land` names the point in the chapter's
+     own progress (0..1) where its opening is composed; links land there. */
+  /* the inner pages' header turns solid once scrolled, so a section reached
+     by an anchor starts below it rather than behind it */
+  function headerClearance() {
+    var hdr = document.getElementById('hdr');
+    return document.body.classList.contains('pg') && hdr ? hdr.offsetHeight : 0;
+  }
+
+  function navTarget(t) {
+    var land = parseFloat(t.getAttribute('data-nav-land'));
+    if (isNaN(land) || REDUCED) return t;
+    var st = ScrollTrigger.getAll().filter(function (s) { return s.trigger === t && s.pin; })[0];
+    if (!st) return t;
+    return Math.round(st.start + (st.end - st.start) * land);
   }
 
   /* ---------------------------------------------- custom cursor */
@@ -92,7 +117,9 @@
     var t = location.hash.length > 1 && document.querySelector(location.hash);
     if (!t) return;
     ScrollTrigger.refresh();
-    if (lenis) lenis.scrollTo(t, { immediate: true, force: true });
+    var to = navTarget(t);
+    if (lenis) lenis.scrollTo(to, { offset: typeof to === 'number' ? 0 : -headerClearance(), immediate: true, force: true });
+    else if (typeof to === 'number') window.scrollTo(0, to);
     else t.scrollIntoView();
   }
 

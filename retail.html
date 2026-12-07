@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Centurion for Retailers — Centurion Diamond</title>
-  <meta name="description" content="Carry the Centurion Diamond: a patent-pending 100-facet lab-grown diamond, exclusive to its retailers in their market and unshoppable online.">
+  <meta name="description" content="Carry the Centurion Diamond: a patent-pending 100-facet lab-grown diamond, exclusive to its retailers in their market and non-shoppable online.">
   <meta name="theme-color" content="#151213">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Centurion for Retailers — Centurion Diamond">
-  <meta property="og:description" content="Carry the Centurion Diamond: a patent-pending 100-facet lab-grown diamond, exclusive to its retailers in their market and unshoppable online.">
+  <meta property="og:description" content="Carry the Centurion Diamond: a patent-pending 100-facet lab-grown diamond, exclusive to its retailers in their market and non-shoppable online.">
   <meta property="og:image" content="assets/video/hero-scrub-poster.webp">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -49,7 +49,7 @@
       <a href="store-locator.html">Store Locator</a>
     </nav>
     <div class="hdr__end">
-      <a class="hdr__cta" href="retail.html" aria-current="page"><span>Become a Retailer</span></a>
+      <a class="hdr__cta" href="#contact" aria-current="page"><span>Become a Retailer</span></a>
       <button class="hdr__burger" id="navToggle" aria-expanded="false" aria-controls="navSheet">
         <span class="sr-only">Open menu</span><i></i><i></i>
       </button>
@@ -63,7 +63,7 @@
       <a href="index.html#anatomy"><em>03</em><span>Shapes</span></a>
       <a href="index.html#exclusive"><em>04</em><span>Experience</span></a>
       <a href="store-locator.html"><em>05</em><span>Store Locator</span></a>
-      <a href="retail.html" aria-current="page"><em>06</em><span>Become a Retailer</span></a>
+      <a href="#contact" aria-current="page"><em>06</em><span>Become a Retailer</span></a>
     </nav>
     <p class="sheet__foot">More facets, more brilliance.</p>
   </div>
@@ -81,9 +81,9 @@
             <span class="pg-ln"><span>Made for</span></span>
             <span class="pg-ln"><span><em>the showcase.</em></span></span>
           </h1>
-          <p class="pg-lede" data-hero-fade>A patent-pending, 100-facet lab-grown diamond in every shape that creates a non-shoppable experience to your customer. Lock in your territory now.</p>
+          <p class="pg-lede" data-hero-fade>A patent-pending, 100-facet lab-grown diamond in every shape that creates a non-shoppable experience for your customers. Lock in your territory now.</p>
           <div class="pg-hero__actions" data-hero-fade>
-            <a class="btn btn--fill" href="contact.html?topic=retail"><span class="dot"></span> Become a Retailer</a>
+            <a class="btn btn--fill" href="#contact"><span class="dot"></span> Become a Retailer</a>
           </div>
         </div>
         <div class="pg-hero__visual" aria-hidden="true">
@@ -131,7 +131,7 @@
         <div class="pg-head">
           <p class="label"><b>03</b> Exclusivity</p>
           <h2 class="pg-h2" id="caseTitle" data-lines>
-            <span class="pg-ln"><span>Unshoppable</span></span>
+            <span class="pg-ln"><span>Non-shoppable</span></span>
             <span class="pg-ln"><span><em>by design.</em></span></span>
           </h2>
         </div>
@@ -248,18 +248,71 @@
       </div>
     </section>
 
-    <!-- ============================================ CLOSE -->
-    <section class="pg-sec pg-sec--ink" aria-labelledby="ctaTitle">
-      <div class="wrap pg-cta">
-        <div class="pg-cta__ring"><svg class="ring100" data-ring100 aria-hidden="true" focusable="false"></svg></div>
-        <p class="label label--plain"><b>07</b>&nbsp; For retailers</p>
-        <h2 class="pg-h2" id="ctaTitle" data-lines>
-          <span class="pg-ln"><span>Place the extraordinary</span></span>
-          <span class="pg-ln"><span><em>in your case.</em></span></span>
-        </h2>
-        <div class="pg-cta__actions" data-anim="up">
-          <a class="btn btn--fill" href="contact.html?topic=retail"><span class="dot"></span> Become a Retailer</a>
-        </div>
+    <!-- ============================================ CONTACT — become a retailer
+     The retail inquiry lives on this page (client, Dec 2026): every
+     "Become a Retailer" here lands on this form. Same form and handler as
+     contact.html (assets/js/contact.js). -->
+    <section class="pg-sec pg-sec--mineral" id="contact" aria-labelledby="ctaTitle">
+      <div class="wrap ct">
+        <aside class="ct__aside">
+          <div class="pg-head">
+            <p class="label"><b>07</b> Become a Retailer</p>
+            <h2 class="pg-h2" id="ctaTitle" data-lines>
+              <span class="pg-ln"><span>Place the extraordinary</span></span>
+              <span class="pg-ln"><span><em>in your case.</em></span></span>
+            </h2>
+            <p class="pg-lede" data-anim="up">Tell us about your store and your customers. We would be glad to hear from you and connect you to our sales team.</p>
+          </div>
+        </aside>
+
+        <form class="form" id="enquiry" novalidate>
+          <fieldset class="field field--choice" data-anim="up">
+            <legend>I am inquiring as</legend>
+            <div class="pills">
+              <label class="pill"><input type="radio" name="topic" value="retail" checked><span>Retailer</span></label>
+              <label class="pill"><input type="radio" name="topic" value="press"><span>Press</span></label>
+              <label class="pill"><input type="radio" name="topic" value="other"><span>Others</span></label>
+            </div>
+          </fieldset>
+          <div class="form__row">
+            <div class="field" data-anim="up">
+              <label for="fName">Name <i>*</i></label>
+              <input id="fName" name="name" type="text" autocomplete="name" maxlength="120" required>
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field" data-anim="up">
+              <label for="fCompany">Store or company</label>
+              <input id="fCompany" name="company" type="text" autocomplete="organization" maxlength="160">
+              <span class="field__err"></span>
+            </div>
+          </div>
+          <div class="form__row">
+            <div class="field" data-anim="up">
+              <label for="fEmail">Email <i>*</i></label>
+              <input id="fEmail" name="email" type="email" autocomplete="email" maxlength="160" required>
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field" data-anim="up">
+              <label for="fPhone">Phone</label>
+              <input id="fPhone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field" data-anim="up">
+            <label for="fMessage">Your inquiry <i>*</i></label>
+            <textarea id="fMessage" name="message" maxlength="4000" required placeholder="Tell us a little about your store, or what you are looking for."></textarea>
+            <span class="field__err" aria-live="polite"></span>
+          </div>
+          <div class="hp-field" aria-hidden="true">
+            <label for="fWebsite">Website</label>
+            <input id="fWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="check" data-anim="up"><input type="checkbox" name="newsletter"> Yes, send me news of the Centurion Collection.</label>
+          <div class="form__foot" data-anim="up">
+            <button class="btn" type="submit"><span class="dot"></span> Submit</button>
+            <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -271,7 +324,7 @@
         <small>&copy; <span id="yr">2026</span> Centurion Diamond — 100 Facets / Engineered to Shine</small>
         <nav class="foot__links" aria-label="Footer">
           <a href="index.html">Home</a>
-          <a href="retail.html">Become a Retailer</a>
+          <a href="#contact">Become a Retailer</a>
           <a href="store-locator.html">Store Locator</a>
           <a href="contact.html">Contact</a>
         </nav>
@@ -282,6 +335,7 @@
   <script defer src="assets/js/vendor/gsap.min.js"></script>
   <script defer src="assets/js/vendor/ScrollTrigger.min.js"></script>
   <script defer src="assets/js/vendor/lenis.min.js"></script>
+  <script defer src="assets/js/contact.js"></script>
   <script defer src="assets/js/page.js"></script>
   <script defer src="assets/js/main.js"></script>
 </body>
